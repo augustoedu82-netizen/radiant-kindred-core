@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Building2,
   Check,
-  CheckCheck,
   CreditCard,
   FileCheck2,
   Globe2,
@@ -18,6 +17,7 @@ import {
   Timer,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import heroVideo from "@/assets/hero/hero-eduardo.mp4";
@@ -154,47 +154,17 @@ const videoTestimonials = [
   },
 ];
 
-const testimonials = [
-  {
-    n: "Martinelli & Co LLC",
-    r: "E-commerce global",
-    q: "Criei minha empresa em Wyoming para operar no e-commerce global. O Eduardo fez todo o processo comigo, do registro até o fim do processo, e foi o menor custo que encontrei para abrir LLC nos EUA.",
-  },
-  {
-    n: "Juan Arango Ramirez",
-    r: "Juan Services LLC",
-    q: "Tenho uma empresa de pintura e construção em Massachusetts. O Eduardo me ajudou do início ao fim: da criação da LLC ao annual report. Tudo em português e sem dor de cabeça.",
-  },
-  {
-    n: "Lucas Ferreira",
-    r: "Pintura e Construção · Framingham, MA",
-    q: "Mano, salvou demais real. Eu tava há meses enrolando pra abrir a empresa de pintura porque o pessoal aqui cobrava um absurdo e falava um monte de coisa que só confundia. Fechei com vocês e foi rápido demais, sem dor de cabeça. Saiu tudo de boa, já abri a conta no banco e tô pegando trampo maior sem medo. Valeu mesmo, atendimento 10/10!",
-  },
-  {
-    n: "Rodrigo Mendes",
-    r: "Framing / Construção · Orlando, FL",
-    q: "Passando pra agradecer pelo trampo! Quem rala no trecho o dia todo não tem paciência nem tempo pra ficar quebrando a cabeça com papelada em inglês. Vocês desenrolaram tudo direto ao ponto. Agora tô fechando subcontrato direto com construtora grande com a LLC redondinha. Podem confiar, o trampo dos caras é diferenciado.",
-  },
-  {
-    n: "Camila Duarte",
-    r: "House Cleaning · New Jersey",
-    q: "Gente, eu tinha muito receio de mexer com isso de empresa, achava que era super difícil e caro. Uma amiga me passou o contato de vocês e me ajudaram em tudo, tiraram todas as minhas dúvidas com a maior paciência do mundo no zap. Já tô com a LLC bonitinha, passando muito mais moral pras clientes e organizando minhas coisas. Obrigada de verdade!",
-  },
-  {
-    n: "Rafael Fontes",
-    r: "Leilões & Flip · São Paulo",
-    q: "Galera, vim pelo feedback de um parceiro que já faz flip de carro aí nos EUA e me indicou vocês. Meu objetivo era entrar de cabeça nos leilões americanos (Copart, Manheim), mas travei porque sem LLC não libera cadastro nem a pau. O suporte de vocês foi absurdo, saiu tudo no prazo certinho. Conta aprovada, documentação ok e os primeiros lances já tão rolando!",
-  },
-  {
-    n: "Matheus Rocha",
-    r: "Leilões & Flip · Curitiba",
-    q: "Cara, processo muito liso. Eu tava querendo começar a arrematar lote em leilão nos Estados Unidos pra revender e fazer flip, mas tava perdidinho na parte burocrática de como operar legalizado daqui. Falei com o time, eles resolveram a abertura e os documentos sem frescura nenhuma. Já tô com acesso liberado nos leilões pra dar lance. Valeu a indicação, recomendo forte.",
-  },
-  {
-    n: "Thiago Siqueira",
-    r: "E-commerce / Venda Internacional · Belo Horizonte",
-    q: "Fala meu irmão! Só passando pra dar o feedback: consegui aprovar o Stripe e o Shopify Payments de primeira com a documentação da LLC que vocês abriram. Quem vende online sabe o pesadelo que é levar bloqueio em gateway de pagamento no Brasil. Com a estrutura americana tá rodando liso, sem estresse de checkout caindo. Trampo impecável!",
-  },
+const fitYes = [
+  "Você vende online, presta serviço ou atende clientes fora do Brasil",
+  "Quer receber em dólar e ter conta empresarial nos EUA",
+  "Precisa de Stripe, gateway ou marketplace americano",
+  "Quer estruturar e dolarizar patrimônio com tudo declarado",
+];
+
+const fitNo = [
+  "Busca visto, green card ou autorização para trabalhar nos EUA",
+  "Quer uma empresa para esconder renda ou patrimônio",
+  "Procura o registro mais barato possível, sem acompanhamento",
 ];
 
 const faqs = [
@@ -414,10 +384,10 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
           <div>
             <span className="eyebrow">Assessoria em LLC para brasileiros</span>
-            <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.06] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-balance text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.6rem]">
               Sua empresa nos <span className="text-primary">EUA</span>. Aberta certo, da primeira vez.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
               Registro da LLC, EIN, endereço americano e apoio na conta bancária. Você opera do Brasil,
               de Portugal ou dos Estados Unidos, sem visto, sem SSN e sem papelada em inglês.
             </p>
@@ -732,49 +702,52 @@ function Index() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-5 pb-20">
-        <Reveal>
-          <div className="max-w-2xl">
-            <span className="eyebrow">Mais avaliações</span>
-            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Brasileiros e latinos faturando em dólar</h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {testimonials.map((t) => {
-              const initials = t.n
-                .split(" ")
-                .filter((w) => /^[A-Za-zÀ-ÿ]/.test(w))
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join("")
-                .toUpperCase();
-              return (
-                <figure
-                  key={t.n}
-                  className="soft-card flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card"
-                >
-                  <figcaption className="flex items-center gap-3 border-b border-border/60 bg-card px-4 py-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
-                      {initials}
-                    </span>
-                    <span className="text-sm">
-                      <span className="block font-semibold">{t.n}</span>
-                      <span className="block text-xs text-muted-foreground">{t.r}</span>
-                    </span>
-                  </figcaption>
-                  <div className="flex-1 bg-[#e9edef] p-4">
-                    <blockquote className="ml-auto max-w-[92%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-sm leading-relaxed text-[#111b21] shadow-sm">
-                      {t.q}
-                      <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-[#667781]">
-                        <CheckCheck className="size-3.5 text-[#53bdeb]" />
+      {/* Para quem é / não é */}
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <Reveal>
+            <div className="max-w-2xl">
+              <span className="eyebrow">Antes de falar com a gente</span>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                Trabalhamos com quem tem um negócio para levar aos EUA
+              </h2>
+              <p className="mt-4 text-ink-foreground/75">
+                Somos seletivos para entregar bem. Veja se o seu caso se encaixa.
+              </p>
+            </div>
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              <div className="rounded-3xl border border-ink-foreground/15 bg-ink-foreground/5 p-8">
+                <h3 className="font-display text-xl font-bold">É para você se</h3>
+                <ul className="mt-6 space-y-4 text-sm">
+                  {fitYes.map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary">
+                        <Check className="size-3 text-primary-foreground" />
                       </span>
-                    </blockquote>
-                  </div>
-                </figure>
-              );
-            })}
-          </div>
-        </Reveal>
+                      <span className="text-ink-foreground/85">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-3xl border border-ink-foreground/15 p-8">
+                <h3 className="font-display text-xl font-bold">Não é para você se</h3>
+                <ul className="mt-6 space-y-4 text-sm">
+                  {fitNo.map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-ink-foreground/40">
+                        <X className="size-3 text-ink-foreground/70" />
+                      </span>
+                      <span className="text-ink-foreground/70">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <a href={WHATSAPP} className="btn-primary mt-10">
+              Meu caso se encaixa <ArrowRight className="size-4" />
+            </a>
+          </Reveal>
+        </div>
       </section>
 
       {/* Pricing */}
