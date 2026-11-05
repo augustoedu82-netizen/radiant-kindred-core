@@ -36,20 +36,20 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
+      { title: "DestravaUSA | Sua empresa nos EUA, aberta do jeito certo" },
       {
         name: "description",
         content:
-          "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial — mesmo sem SSN ou ITIN. 100% em português, para quem já mora nos EUA ou empreende do Brasil.",
+          "Abertura de LLC nos EUA para brasileiros no Brasil, em Portugal ou nos Estados Unidos. Registro, EIN, endereço americano, agente registrado e apoio bancário. Sem visto, sem SSN, 100% em português.",
       },
       {
         property: "og:title",
-        content: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil",
+        content: "DestravaUSA | Sua empresa nos EUA, aberta do jeito certo",
       },
       {
         property: "og:description",
         content:
-          "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial — mesmo sem SSN ou ITIN. 100% em português, para quem já mora nos EUA ou empreende do Brasil.",
+          "Abertura de LLC nos EUA para brasileiros no Brasil, em Portugal ou nos Estados Unidos. Registro, EIN, endereço americano, agente registrado e apoio bancário. Sem visto, sem SSN, 100% em português.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -59,20 +59,21 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const WHATSAPP = "https://wa.me/18572924040";
+const WHATSAPP_BASE = "https://wa.me/18572924040";
+const WHATSAPP = `${WHATSAPP_BASE}?text=${encodeURIComponent("Olá! Quero abrir minha empresa nos EUA. Meu negócio é: ")}`;
 
 const steps = [
-  { n: "1", t: "Você envia seus dados", d: "Passaporte, endereço e nome desejado da empresa. Leva 10 minutos." },
-  { n: "2", t: "Preparamos tudo", d: "Documentação revisada por especialistas antes de qualquer protocolo." },
-  { n: "3", t: "Registro no estado", d: "Protocolamos no estado escolhido e acompanhamos até a aprovação." },
-  { n: "4", t: "Número fiscal americano", d: "Auxiliamos no processo de solicitação do seu número fiscal (CNPJ americano). Empresa aberta, documentos digitais na sua mão e próximo passo: o banco." },
+  { n: "1", t: "Diagnóstico e contrato", d: "Entendemos seu objetivo, indicamos o estado certo e formalizamos tudo em contrato digital." },
+  { n: "2", t: "Documentos", d: "Passaporte ou CNH, comprovante de endereço e três opções de nome. Dez minutos do seu dia." },
+  { n: "3", t: "Registro no estado", d: "Protocolamos a LLC e acompanhamos até a aprovação oficial." },
+  { n: "4", t: "EIN e banco", d: "Solicitamos o número fiscal americano no IRS e preparamos sua aplicação bancária. Empresa pronta para operar." },
 ];
 
 const states = [
-  { name: "Wyoming", tag: "Mais escolhido", d: "Abertura em 1 dia, privacidade máxima e custo anual baixo." },
-  { name: "Novo México", tag: "Sem annual report", d: "Menor manutenção anual — ideal para quem começa enxuto." },
-  { name: "Flórida", tag: "Operação real", d: "Melhor para quem vende, contrata ou tem presença nos EUA." },
-  { name: "Delaware", tag: "Investimento", d: "Padrão de startups que buscam investidor americano." },
+  { name: "Wyoming", tag: "Mais escolhido", d: "Registro rápido, privacidade dos sócios e manutenção anual baixa. O padrão para quem opera de fora." },
+  { name: "Novo México", tag: "Sem annual report", d: "Manutenção mínima. Bom para quem começa enxuto." },
+  { name: "Flórida", tag: "Operação real", d: "Para quem vende, contrata ou tem presença física nos EUA." },
+  { name: "Delaware", tag: "Investimento", d: "Padrão de startups que vão buscar investidor americano." },
 ];
 
 const ALL_US_STATES = [
@@ -86,12 +87,12 @@ const ALL_US_STATES = [
 ];
 
 const includes = [
-  { icon: Building2, t: "Abertura da LLC", d: "Registro estadual, articles of organization e operating agreement." },
-  { icon: FileCheck2, t: "Número fiscal (Tax ID)", d: "Seu CNPJ americano, incluído no processo, sem custo extra." },
-  { icon: Mail, t: "Endereço nos EUA", d: "Endereço comercial real, com correspondência digitalizada." },
-  { icon: ShieldCheck, t: "Registered agent", d: "Agente registrado no estado por 12 meses, obrigatório por lei." },
-  { icon: Landmark, t: "Suporte bancário", d: "Mercury, Relay, Wise e Payoneer: preparamos toda a aplicação." },
-  { icon: Receipt, t: "Compliance anual", d: "Te avisamos quando vence o Form 5472 (obrigatório mesmo sem lucro) e ajudamos a declarar." },
+  { icon: Building2, t: "Abertura da LLC", d: "Articles of Organization registrados no estado e Operating Agreement pronto para os bancos." },
+  { icon: FileCheck2, t: "EIN (número fiscal)", d: "O CNPJ americano da sua empresa, solicitado junto ao IRS. Incluído no serviço." },
+  { icon: Mail, t: "Endereço nos EUA", d: "Endereço comercial com correspondência digitalizada." },
+  { icon: ShieldCheck, t: "Registered agent", d: "Agente registrado por 12 meses, exigido por lei em todos os estados." },
+  { icon: Landmark, t: "Apoio bancário", d: "Aplicação preparada para Mercury, Relay, Wise e Payoneer." },
+  { icon: Receipt, t: "Compliance anual", d: "Avisamos os prazos do Annual Report e do Form 5472, obrigatório mesmo sem faturamento." },
 ];
 
 const audiences = [
@@ -99,13 +100,13 @@ const audiences = [
     icon: HardHat,
     tag: "Já mora nos EUA",
     t: "Construção, limpeza e serviços",
-    d: "Trabalha com pintura, limpeza ou está começando no leilão/flip? Formalize sua LLC, tire seu número fiscal americano e comece a pegar contrato direto com construtora grande, emitir invoice profissional e parar de receber cheque na mão de terceiro.",
+    d: "Construtora grande não contrata pessoa física. Com LLC e EIN você emite invoice, faz seguro, assina contrato direto e para de depender de quem repassa o serviço.",
   },
   {
     icon: Building2,
-    tag: "Empreende no Brasil",
-    t: "E-commerce, tech e criadores",
-    d: "Venda pro mundo, libere Stripe e Shopify Payments e receba em dólar numa conta americana de verdade — sem precisar de visto nem de viajar.",
+    tag: "Empreende do Brasil ou de Portugal",
+    t: "E-commerce, infoprodutos, SaaS, agências e investidores",
+    d: "Venda para o mundo, receba em dólar e opere com conta empresarial americana. Estrutura internacional sem visto, sem viagem e declarada no seu país.",
   },
 ];
 
@@ -113,20 +114,20 @@ const banks = ["Mercury", "Relay", "Wise", "Payoneer", "Revolut", "Lili"];
 
 const offerFeatures = [
   "Abertura da LLC no estado escolhido",
-  "Número fiscal (Tax ID) incluído",
-  "Registered agent grátis por 1 ano",
+  "EIN (número fiscal americano) incluído",
+  "Registered agent por 12 meses",
   "Operating agreement e documentos oficiais",
   "Endereço comercial nos EUA",
-  "Aplicação bancária assistida (Mercury, Relay, Wise)",
-  "Orientação de compliance e declaração anual",
-  "Suporte em português no WhatsApp",
+  "Aplicação bancária assistida (Mercury, Relay, Wise, Payoneer)",
+  "Calendário de obrigações anuais",
+  "Atendimento em português no WhatsApp e no Portal do Cliente",
 ];
 
-const stateFees = [
-  { name: "Wyoming", state: "US$ 102", total: "US$ 382" },
-  { name: "Novo México", state: "US$ 50", total: "US$ 330" },
-  { name: "Flórida", state: "US$ 125", total: "US$ 405" },
-  { name: "Delaware", state: "US$ 110", total: "US$ 390" },
+const stateFit = [
+  { name: "Wyoming", fit: "Operar a partir do Brasil ou de Portugal", upkeep: "Baixa" },
+  { name: "Novo México", fit: "Começar enxuto", upkeep: "Mínima" },
+  { name: "Flórida", fit: "Presença física nos EUA", upkeep: "Média" },
+  { name: "Delaware", fit: "Captar investimento", upkeep: "Alta" },
 ];
 
 const videoTestimonials = [
@@ -135,21 +136,21 @@ const videoTestimonials = [
     poster: testimonialJuanPoster,
     name: "Juan Ramirez",
     role: "Pintura · Rhode Island",
-    quote: "Agradece a agilidade e o suporte da DestravaUSA na abertura da empresa de pintura dele em Rhode Island.",
+    quote: "Abriu a empresa de pintura em Rhode Island com agilidade e suporte do início ao fim.",
   },
   {
     src: testimonialDouglas,
     poster: testimonialDouglasPoster,
     name: "Douglas",
     role: "Drywall · Massachusetts",
-    quote: "Estava à beira de perder um trabalho de drywall em Massachusetts por falta da LLC — agradece a agilidade e o preço bom da DestravaUSA por ter salvado o serviço.",
+    quote: "Estava prestes a perder um serviço de drywall em Massachusetts por falta da LLC. A empresa saiu a tempo e o trabalho foi salvo.",
   },
   {
     src: testimonialOsvaldo,
     poster: testimonialOsvaldoPoster,
     name: "Osvaldo",
     role: "Pintura · Boston",
-    quote: "Agradece pela abertura rápida e sem complicação da empresa de pintura dele em Boston.",
+    quote: "Empresa de pintura em Boston aberta rápido e sem complicação.",
   },
 ];
 
@@ -198,8 +199,12 @@ const testimonials = [
 
 const faqs = [
   {
-    q: "O que é a taxa do estado e por que varia?",
-    a: "Cada estado americano cobra uma taxa oficial para registrar sua LLC. Esse valor é pago diretamente ao estado — não fica com a DestravaUSA — e varia: Wyoming ~US$ 102, Novo México ~US$ 50, Flórida ~US$ 125, Delaware ~US$ 110. Nosso serviço fixo é de US$ 280.",
+    q: "Quanto custa?",
+    a: "O valor é fechado e depende do estado e da estrutura do seu negócio. Apresentamos tudo no diagnóstico pelo WhatsApp, com a taxa oficial do estado discriminada, antes de qualquer pagamento.",
+  },
+  {
+    q: "A LLC me dá visto ou permissão para morar nos EUA?",
+    a: "Não. A LLC é uma empresa, não um processo imigratório. Ela serve para quem quer operar, faturar e ter conta bancária empresarial nos EUA.",
   },
   {
     q: "Preciso ir aos EUA ou ter visto?",
@@ -207,15 +212,19 @@ const faqs = [
   },
   {
     q: "Vou pagar imposto nos EUA?",
-    a: "A LLC é uma empresa de repasse (pass-through): o resultado é tributado nos sócios, não na empresa. Em muitos casos de não residentes sem atividade nos EUA não há imposto federal de renda, mas a declaração anual informativa (Form 5472) é obrigatória mesmo sem lucro, e as regras variam de caso a caso. Recomendamos conversar com um contador sobre a sua situação.",
+    a: "A LLC é uma empresa de repasse (pass-through): o resultado é tributado nos sócios, não na empresa. Para não residentes sem atividade nos EUA, em muitos casos não há imposto federal de renda. A declaração informativa anual (Form 5472) é obrigatória mesmo sem lucro. No Brasil ou em Portugal, a empresa deve ser declarada; converse com seu contador sobre o seu caso.",
   },
   {
     q: "Em quanto tempo a empresa fica pronta?",
-    a: "Em Wyoming o registro sai em cerca de 1 dia útil. Com o número fiscal americano solicitado e obtido junto ao IRS, o processo completo leva entre 5 e 10 dias úteis, dependendo do estado e da fila do IRS.",
+    a: "Em Wyoming o registro costuma sair em 1 dia útil. Com o EIN emitido pelo IRS, o processo completo leva em média de 4 a 8 dias úteis, conforme o estado e a fila do IRS.",
   },
   {
     q: "Consigo abrir conta bancária de verdade?",
-    a: "Sim. Preparamos toda a documentação e a aplicação em bancos e fintechs que aceitam empresas de não residentes, de forma remota.",
+    a: "Sim. Preparamos a documentação e a aplicação em bancos e fintechs que aceitam empresas de não residentes, de forma remota. A aprovação final é sempre do banco.",
+  },
+  {
+    q: "Moro em Portugal. Posso abrir?",
+    a: "Sim. O processo é o mesmo, 100% remoto, com passaporte. Para a parte fiscal em Portugal, oriente-se com um contabilista certificado.",
   },
 ];
 
@@ -297,7 +306,7 @@ function Nav() {
           <a className="transition-colors hover:text-primary" href="#como-funciona">Como funciona</a>
           <a className="transition-colors hover:text-primary" href="#servicos">Serviços</a>
           <a className="transition-colors hover:text-primary" href="#estados">Estados</a>
-          <a className="transition-colors hover:text-primary" href="#planos">Preço</a>
+          <a className="transition-colors hover:text-primary" href="#planos">Investimento</a>
           <a className="transition-colors hover:text-primary" href="#faq">Dúvidas</a>
         </nav>
         <div className="flex items-center gap-2">
@@ -306,7 +315,7 @@ function Nav() {
             <span className="hidden sm:inline">Área do cliente</span>
           </a>
           <a href={WHATSAPP} className="btn-primary whitespace-nowrap !px-3 !py-2.5 !text-sm sm:!px-5">
-            Começar<span className="hidden sm:inline"> agora</span>
+            Falar<span className="hidden sm:inline"> com consultor</span>
           </a>
         </div>
       </div>
@@ -317,16 +326,15 @@ function Nav() {
 function OtherStatePicker() {
   const [otherState, setOtherState] = useState("");
   const waHref = otherState
-    ? `${WHATSAPP}?text=${encodeURIComponent(`Quero abrir uma LLC em ${otherState}`)}`
+    ? `${WHATSAPP_BASE}?text=${encodeURIComponent(`Olá! Quero abrir uma LLC em ${otherState}. Meu negócio é: `)}`
     : WHATSAPP;
 
   return (
     <div className="surface-card mt-8 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div>
-        <h3 className="font-display text-lg font-bold">Não achou o seu estado aqui em cima?</h3>
+        <h3 className="font-display text-lg font-bold">Seu estado não está na lista?</h3>
         <p className="mt-1 max-w-md text-sm text-muted-foreground">
-          Abrimos LLC em qualquer um dos 50 estados americanos. Escolha o seu e fale com a gente
-          pela taxa exata.
+          Abrimos LLC nos 50 estados americanos. Escolha o estado e fale com um consultor.
         </p>
       </div>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -343,7 +351,7 @@ function OtherStatePicker() {
           </SelectContent>
         </Select>
         <a href={waHref} className="btn-primary justify-center sm:w-auto">
-          Consultar taxa <ArrowRight className="size-4" />
+          Consultar <ArrowRight className="size-4" />
         </a>
       </div>
     </div>
@@ -405,23 +413,22 @@ function Index() {
       <section className="hero-glow relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
           <div>
-            <span className="eyebrow">+800 empresas abertas</span>
+            <span className="eyebrow">Assessoria em LLC para brasileiros</span>
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.06] sm:text-5xl lg:text-[3.4rem]">
-              Abra e legalize sua empresa nos <span className="text-primary">EUA</span> — morando aqui ou no Brasil
+              Sua empresa nos <span className="text-primary">EUA</span>. Aberta certo, da primeira vez.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              LLC registrada, auxílio na solicitação do número fiscal americano e apoio para conta bancária comercial — sem precisar de SSN
-              ou ITIN. Seja pra formalizar seu trabalho na construção civil e serviços nos EUA, ou
-              pra faturar em dólar direto do Brasil. 100% em português, sem complicação.
+              Registro da LLC, EIN, endereço americano e apoio na conta bancária. Você opera do Brasil,
+              de Portugal ou dos Estados Unidos, sem visto, sem SSN e sem papelada em inglês.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#planos" className="btn-primary">
-                Abrir minha empresa <ArrowRight className="size-4" />
+              <a href={WHATSAPP} className="btn-primary">
+                Quero abrir minha LLC <ArrowRight className="size-4" />
               </a>
-              <a href={WHATSAPP} className="btn-ghost">Falar direto com o Eduardo</a>
+              <a href="#como-funciona" className="btn-ghost">Ver como funciona</a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {["Sem visto ou viagem", "Mesmo sem SSN ou ITIN", "Documentos digitais", "Preço fechado"].map((f) => (
+              {["Sem visto ou viagem", "Sem SSN ou ITIN", "Contrato assinado", "Atendimento direto com o fundador"].map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <Check className="size-4 text-primary" /> {f}
                 </li>
@@ -437,7 +444,7 @@ function Index() {
                 <Timer className="size-4" />
               </span>
               <div className="text-sm">
-                <p className="font-semibold">Auxílio no número fiscal</p>
+                <p className="font-semibold">EIN emitido pelo IRS</p>
                 <p className="text-xs text-muted-foreground">Pronto para faturar em dólar</p>
               </div>
             </div>
@@ -449,9 +456,9 @@ function Index() {
       <section className="border-y border-border bg-surface">
         <Reveal className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-3">
           {[
-            ["5–10 dias úteis", "Depende do estado escolhido"],
-            ["US$ 280", "Serviço fixo, sem surpresa"],
-            ["100%", "Processo remoto e em português"],
+            ["4 a 8 dias úteis", "Prazo médio até o EIN"],
+            ["1 consultor", "Do contrato à conta bancária"],
+            ["100%", "Remoto e em português"],
           ].map(([k, v]) => (
             <div key={v} className="text-center sm:text-left">
               <p className="font-display text-3xl font-extrabold text-primary">{k}</p>
@@ -467,7 +474,7 @@ function Index() {
           <div className="max-w-2xl">
             <span className="eyebrow">Pra quem é</span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Não importa se você já está aqui ou ainda no Brasil
+              Para quem já fatura ou está pronto para faturar em dólar
             </h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -497,33 +504,31 @@ function Index() {
           <div className="max-w-2xl">
             <span className="eyebrow">Quem está por trás da DestravaUSA</span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Aprendi isso na prática, com a bota suja de tinta
+              Aprendi na obra, não no Google
             </h2>
           </div>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-start">
             <div className="space-y-5 text-muted-foreground">
               <p className="leading-relaxed">
-                Cheguei nos Estados Unidos com <strong className="text-foreground">18 anos</strong>, sem
-                falar inglês fluente e sem rede de contatos. Comecei trabalhando no que aparecia — inclusive
-                traduzindo instruções em inglês para outros brasileiros que, como eu, trabalhavam como
-                subcontratados numa empresa americana de pintura, recebendo por hora.
+                Cheguei aos Estados Unidos com <strong className="text-foreground">18 anos</strong>, sem
+                inglês fluente e sem contatos. Trabalhei no que apareceu, inclusive traduzindo instruções
+                para outros brasileiros subcontratados em uma empresa americana de pintura, recebendo por hora.
               </p>
               <p className="leading-relaxed">
-                Foi o meu próprio patrão — o contractor americano pra quem eu trabalhava — quem enxergou algo
-                em mim e me deu a oportunidade de assumir a empresa como dono. Foi ele também quem me ensinou
-                a abrir minha LLC sozinho, numa época em que eu via gente cobrando <strong className="text-foreground">US$ 500</strong> só
-                pra fazer esse registro.
+                O dono da empresa, um contractor americano, me deu a chance de assumir o negócio. Foi ele
+                quem me ensinou a abrir minha própria LLC, numa época em que eu via gente cobrando
+                <strong className="text-foreground"> US$ 500</strong> só pelo registro.
               </p>
               <p className="leading-relaxed">
-                A partir daí, comecei a ajudar amigos da construção civil a abrir empresa, entregar o imposto
-                anual e resolver a burocracia que quase ninguém explica direito em português.
+                Daí em diante, passei a abrir empresas para amigos da construção, cumprir as obrigações
+                anuais e resolver a burocracia que ninguém explica direito em português.
               </p>
               <div className="soft-card flex items-start gap-4 p-5">
                 <Quote className="mt-0.5 size-6 shrink-0 text-primary" />
                 <p className="text-sm font-medium leading-relaxed text-foreground">
-                  Foi assim que nasceu a DestravaUSA: pra fazer por outros brasileiros o que meu patrão fez
-                  por mim — abrir caminho, com preço justo e sem enrolação.
+                  A DestravaUSA existe para fazer por outros brasileiros o que fizeram por mim: abrir
+                  caminho, com preço justo e sem enrolação.
                 </p>
               </div>
               <div className="flex items-center gap-2 pt-2 text-sm text-muted-foreground">
@@ -566,10 +571,10 @@ function Index() {
           <div className="max-w-2xl">
             <span className="eyebrow">Quem já destravou</span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Ouça direto de quem já abriu a empresa
+              Quem já abriu a empresa com a gente
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Depoimento real, sem roteiro — clique pra ouvir o que mudou depois que a LLC saiu.
+              Depoimentos reais, gravados pelos próprios clientes.
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -605,11 +610,11 @@ function Index() {
           <div className="max-w-2xl">
             <span className="eyebrow">Como funciona</span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Sua empresa no exterior em dias, não meses
+              Da assinatura ao EIN em dias, não em meses
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Cuidamos de toda a burocracia. Você acompanha cada etapa e recebe os documentos
-              oficiais digitalizados.
+              Você envia os documentos uma vez. Nós cuidamos do resto e você acompanha cada etapa
+              no Portal do Cliente.
             </p>
           </div>
           <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -636,7 +641,7 @@ function Index() {
             <div className="max-w-2xl">
               <span className="eyebrow">Tudo incluído</span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                Não é só abrir no papel — é sair operando
+                Você não compra um registro. Compra a empresa funcionando.
               </h2>
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -662,18 +667,18 @@ function Index() {
         <Reveal className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2 lg:items-center">
         <div>
           <span className="eyebrow">Conta bancária</span>
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Receba em dólar com conta americana</h2>
+          <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Conta empresarial em dólar, sem sair de casa</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Trabalhamos com bancos e fintechs que aceitam empresas de não residentes. Preparamos
-            a documentação, revisamos a aplicação e acompanhamos até a aprovação.
+            Trabalhamos com bancos e fintechs que aceitam sócios não residentes. Preparamos a
+            documentação, revisamos a aplicação e acompanhamos até a resposta do banco.
           </p>
           <ul className="mt-7 space-y-3 text-sm">
             {[
-              "Não exige SSN nem ITIN — só passaporte e a LLC aprovada",
+              "Sem SSN ou ITIN: passaporte e LLC aprovada bastam",
               "Aplicação remota na maioria dos casos",
               "Documentação preparada e revisada por nós",
               "Cartão corporativo e transferências internacionais",
-              "Parceiro de câmbio para trazer dinheiro ao Brasil",
+              "Parceiro de câmbio para trazer o dinheiro ao Brasil ou a Portugal",
             ].map((f) => (
               <li key={f} className="flex items-start gap-3">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent">
@@ -705,7 +710,7 @@ function Index() {
             <div className="max-w-2xl">
               <span className="eyebrow">Onde registrar</span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                Escolhemos o estado certo para o seu negócio
+                O estado certo depende do seu negócio. Nós indicamos.
               </h2>
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -777,13 +782,13 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5 py-20">
           <Reveal>
           <div className="max-w-2xl">
-            <span className="eyebrow">Preço transparente</span>
+            <span className="eyebrow">Investimento</span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Serviço fixo de US$ 280 + taxa estadual variável
+              Valor fechado, apresentado depois do diagnóstico
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Cobramos um valor único para abrir sua empresa. A taxa de registro é paga
-              diretamente ao estado escolhido e varia conforme o local.
+              Cada negócio pede um estado e uma estrutura. Primeiro entendemos o seu caso pelo
+              WhatsApp. Depois apresentamos um valor único, em contrato, sem custo escondido.
             </p>
           </div>
 
@@ -792,21 +797,21 @@ function Index() {
               <span className="w-fit rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
                 Tudo incluído
               </span>
-              <p className="mt-6 font-display text-6xl font-extrabold leading-none text-primary">US$ 280</p>
+              <p className="mt-6 font-display text-5xl font-extrabold leading-none text-primary">Valor único</p>
               <p className="mt-2 text-sm text-muted-foreground">
-                taxa fixa do DestravaUSA + taxa do estado
+                fechado em contrato, com a taxa oficial do estado informada antes do pagamento
               </p>
               <div className="mt-6 flex items-start gap-3 rounded-2xl bg-accent p-4">
                 <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
                 <p className="text-sm font-semibold">
-                  Registered agent grátis por 1 ano
+                  Registered agent por 12 meses incluso
                   <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    Obrigatório por lei em todos os estados — já vem no valor.
+                    Exigido por lei em todos os estados.
                   </span>
                 </p>
               </div>
               <a href={WHATSAPP} className="btn-primary mt-8 w-full">
-                Abrir minha empresa <ArrowRight className="size-4" />
+                Solicitar diagnóstico <ArrowRight className="size-4" />
               </a>
             </div>
             <ul className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-1">
@@ -821,31 +826,31 @@ function Index() {
             </ul>
           </div>
 
-          {/* State fee breakdown */}
+          {/* State fit */}
           <div className="mt-8 overflow-hidden rounded-3xl border border-border bg-card">
-            <div className="grid border-b border-border bg-surface px-6 py-4 sm:grid-cols-[1fr_auto_auto]">
+            <div className="grid gap-6 border-b border-border bg-surface px-6 py-4 sm:grid-cols-[1fr_auto_8rem]">
               <span className="text-sm font-semibold">Estado</span>
-              <span className="hidden text-right text-sm font-semibold sm:block">Taxa estadual*</span>
-              <span className="hidden text-right text-sm font-semibold sm:block">Total aproximado</span>
+              <span className="hidden text-right text-sm font-semibold sm:block">Indicado para</span>
+              <span className="hidden text-right text-sm font-semibold sm:block">Manutenção anual</span>
             </div>
-            {stateFees.map((s) => (
+            {stateFit.map((s) => (
               <div
                 key={s.name}
-                className="grid items-center gap-2 border-b border-border px-6 py-4 transition-colors duration-200 last:border-b-0 hover:bg-surface sm:grid-cols-[1fr_auto_auto]"
+                className="grid items-center gap-2 border-b border-border px-6 py-4 transition-colors duration-200 last:border-b-0 hover:bg-surface sm:grid-cols-[1fr_auto_8rem] sm:gap-6"
               >
                 <span className="font-medium">{s.name}</span>
                 <div className="flex justify-between gap-6 sm:block sm:text-right">
-                  <span className="text-sm text-muted-foreground sm:hidden">Taxa estadual:</span>
-                  <span className="text-sm">{s.state}</span>
+                  <span className="text-sm text-muted-foreground sm:hidden">Indicado para:</span>
+                  <span className="text-sm">{s.fit}</span>
                 </div>
                 <div className="flex justify-between gap-6 sm:block sm:text-right">
-                  <span className="text-sm text-muted-foreground sm:hidden">Total:</span>
-                  <span className="text-sm font-semibold text-primary">{s.total}</span>
+                  <span className="text-sm text-muted-foreground sm:hidden">Manutenção:</span>
+                  <span className="text-sm font-semibold text-primary">{s.upkeep}</span>
                 </div>
               </div>
             ))}
             <p className="bg-surface px-6 py-4 text-xs text-muted-foreground">
-              *Valores aproximados e pagos diretamente ao estado. Podem sofrer reajustes sem aviso prévio.
+              As taxas oficiais de cada estado são informadas no diagnóstico e pagas diretamente ao estado.
             </p>
           </div>
           </Reveal>
@@ -870,17 +875,17 @@ function Index() {
         <Reveal>
           <div className="flex flex-col items-start gap-6 rounded-4xl bg-ink p-10 text-ink-foreground sm:p-14">
             <h2 className="max-w-2xl text-balance text-3xl font-bold sm:text-4xl">
-              Destrave sua operação nos EUA ainda esta semana
+              Sua empresa americana pode estar aberta na próxima semana
             </h2>
             <p className="max-w-xl text-ink-foreground/75">
-              Conversa sem compromisso: entendemos seu negócio e indicamos a estrutura certa.
+              Fale com um consultor. Entendemos seu negócio e indicamos a estrutura certa antes de qualquer pagamento.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href={WHATSAPP} className="btn-primary">
-                Falar no WhatsApp <ArrowRight className="size-4" />
+                Falar com um consultor <ArrowRight className="size-4" />
               </a>
               <a
-                href="#planos"
+                href="#servicos"
                 className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-7 py-[0.9rem] text-sm font-semibold transition-colors duration-300 hover:border-ink-foreground/60 hover:bg-ink-foreground/10"
               >
                 Ver o que está incluído

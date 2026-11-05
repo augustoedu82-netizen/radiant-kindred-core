@@ -81,12 +81,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "DestravaUSA" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { property: "og:title", content: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { name: "twitter:title", content: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { name: "description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
-      { property: "og:description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
-      { name: "twitter:description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
+      { title: "DestravaUSA | Sua empresa nos EUA, aberta do jeito certo" },
+      { property: "og:title", content: "DestravaUSA | Sua empresa nos EUA, aberta do jeito certo" },
+      { name: "twitter:title", content: "DestravaUSA | Sua empresa nos EUA, aberta do jeito certo" },
+      { name: "description", content: "Abertura de LLC nos EUA para brasileiros no Brasil, em Portugal ou nos Estados Unidos. Registro, EIN, endereço americano, agente registrado e apoio bancário. Sem visto, sem SSN, 100% em português." },
+      { property: "og:description", content: "Abertura de LLC nos EUA para brasileiros no Brasil, em Portugal ou nos Estados Unidos. Registro, EIN, endereço americano, agente registrado e apoio bancário. Sem visto, sem SSN, 100% em português." },
+      { name: "twitter:description", content: "Abertura de LLC nos EUA para brasileiros no Brasil, em Portugal ou nos Estados Unidos. Registro, EIN, endereço americano, agente registrado e apoio bancário. Sem visto, sem SSN, 100% em português." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1ba33e34-be62-4b8c-a73e-4f7bf0c84f47" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1ba33e34-be62-4b8c-a73e-4f7bf0c84f47" },
     ],
@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
