@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { META_PIXEL_ID, metaPixelScript } from "../lib/meta-pixel";
 
 function NotFoundComponent() {
   return (
@@ -107,6 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children:
           "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'AW-18496707490');document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*=\"wa.me\"]');if(a){gtag('event','conversion',{'send_to':'AW-18496707490/7ZThCLOSypIdEKK39fNE','value':1.0,'currency':'BRL'});}},true);",
       },
+      ...(META_PIXEL_ID ? [{ children: metaPixelScript(META_PIXEL_ID) }] : []),
     ],
   }),
 
