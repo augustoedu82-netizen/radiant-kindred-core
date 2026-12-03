@@ -154,6 +154,7 @@ export type Tutorial = {
   title: string;
   summary: string;
   steps: string[];
+  link?: { href: string; label: string };
 };
 
 export const TUTORIALS: Tutorial[] = [
@@ -164,10 +165,10 @@ export const TUTORIALS: Tutorial[] = [
     summary: "Leia antes de abrir qualquer conta. É aqui que a maioria dos pedidos é recusada.",
     steps: [
       "O banco é obrigado por regra de compliance a identificar quem tem 25% ou mais da empresa antes de abrir a conta.",
-      "Se a sua LLC é de Wyoming ou do Novo México, o Articles of Organization NÃO traz o nome de nenhum sócio. É a privacidade desses estados. O único nome que aparece no documento é o de quem protocolou a abertura.",
-      "Resultado: enviando só Articles e EIN, o analista não encontra você em lugar nenhum e não tem como aprovar. Nem sempre ele escreve isso na recusa.",
-      "A correção é enviar a cadeia completa de propriedade: Articles (a empresa existe) + Statement of Organizer (quem abriu declara você como sócio) + Operating Agreement (você é o dono, e com qual percentual) + Member Register (a lista oficial de sócios).",
-      "Os quatro estão na aba Documentos, categoria Societário. Baixe todos antes de começar a aplicação.",
+      "Se a sua LLC é de Wyoming ou do Novo México, o Articles of Organization NÃO traz o nome de nenhum sócio. É a privacidade desses estados. Quem mostra que você é o dono é a carta do EIN e os documentos internos da empresa.",
+      "Por isso, envie a cadeia completa de propriedade: Articles (a empresa existe) + EIN Letter + Operating Agreement (você é o dono, e com qual percentual) + Member Register (a lista oficial de sócios), todos assinados e datados.",
+      "Os documentos estão na aba Documentos, categoria Societário. Baixe todos antes de começar a aplicação.",
+      "No formulário, o país onde a empresa foi formada é sempre United States. Sua LLC foi formada nos EUA, mesmo que você more no Brasil. Marcar Brazil faz o banco recusar na hora.",
       "O segundo motivo mais comum de recusa é o endereço. Endereço de agente registrado ou de escritório virtual costuma servir como endereço legal da empresa, mas vários bancos não aceitam como endereço operacional nem como endereço residencial do sócio.",
       "Só aplique depois que o EIN estiver confirmado. Envie sempre o PDF carimbado pelo estado, nunca foto de tela nem documento vencido.",
       "Na dúvida sobre qual banco combina com o seu caso, fale com a gente antes. Cada recusa fica registrada.",
@@ -179,14 +180,15 @@ export const TUTORIALS: Tutorial[] = [
     title: "Abrindo conta na Mercury",
     summary: "Banco digital americano que aceita LLC de não residentes, sem taxa mensal.",
     steps: [
-      'Acesse mercury.com e clique em "Open account".',
-      "Informe o nome exato da LLC, o estado de registro e o EIN.",
-      "Envie Articles of Organization, EIN Letter (CP 575 ou 147C), Operating Agreement, Statement of Organizer e Member Register — todos estão na aba Documentos.",
-      "Envie foto do passaporte e faça a verificação por selfie.",
-      'Descreva a atividade da empresa em inglês simples (ex.: "E-commerce selling home goods to US customers").',
-      "A Mercury analisa endereço de agente registrado com atenção. Se pedirem comprovante de endereço ou mais detalhe sobre a operação, fale com a gente antes de responder.",
-      "Aguarde a análise (geralmente de 3 a 10 dias úteis).",
+      "Antes de tudo, abra o guia completo (botão abaixo) e separe os itens da aba \"Antes de começar\": passaporte, documentos assinados, comprovante de residência e site no ar.",
+      'Acesse mercury.com e escolha a conta Business (nunca a Personal).',
+      "Em Country of incorporation, marque United States. Nunca Brazil.",
+      "Em Legal address, use o endereço dos Articles. Em Physical address, use o endereço da sua casa (no Brasil, se você mora aí). Nunca o endereço do agente ou da caixa virtual.",
+      "Envie o passaporte (RG e CNH não são aceitos), Articles, EIN Letter, Operating Agreement e Member Register.",
+      "Na pergunta sobre operações nos EUA, responda a verdade: \"Yes\" ou \"No, but I plan in the next 6 months\" se você tem plano real de atender o mercado americano.",
+      "Se pedirem comprovante ou mais detalhes, ou se a conta for negada, fale com a gente antes de responder ou aplicar de novo.",
     ],
+    link: { href: "/guia-mercury", label: "Abrir o guia completo da Mercury" },
   },
   {
     id: "relay",

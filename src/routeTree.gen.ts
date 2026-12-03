@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as GuiaMercuryRouteImport } from './routes/guia-mercury'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -33,6 +34,11 @@ const AdminRoute = AdminRouteImport.update({
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaMercuryRoute = GuiaMercuryRouteImport.update({
+  id: '/guia-mercury',
+  path: '/guia-mercury',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/entrar': typeof EntrarRoute
+  '/guia-mercury': typeof GuiaMercuryRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entrar': typeof EntrarRoute
+  '/guia-mercury': typeof GuiaMercuryRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/entrar': typeof EntrarRoute
+  '/guia-mercury': typeof GuiaMercuryRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/entrar'
+    | '/guia-mercury'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/entrar'
+    | '/guia-mercury'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/entrar'
+    | '/guia-mercury'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   EntrarRoute: typeof EntrarRoute
+  GuiaMercuryRoute: typeof GuiaMercuryRoute
   McpRoute: typeof McpRoute
   PortalRoute: typeof PortalRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-mercury': {
+      id: '/guia-mercury'
+      path: '/guia-mercury'
+      fullPath: '/guia-mercury'
+      preLoaderRoute: typeof GuiaMercuryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -250,6 +270,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   EntrarRoute: EntrarRoute,
+  GuiaMercuryRoute: GuiaMercuryRoute,
   McpRoute: McpRoute,
   PortalRoute: PortalRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

@@ -426,6 +426,13 @@ function Tutorials() {
                           <span className="pt-0.5">{s}</span>
                         </li>
                       ))}
+                      {t.link && (
+                        <li className="pt-2">
+                          <a href={t.link.href} target="_blank" rel="noreferrer" className="btn-primary !px-4 !py-2 !text-sm">
+                            {t.link.label}
+                          </a>
+                        </li>
+                      )}
                     </ol>
                   )}
                 </div>
