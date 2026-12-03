@@ -67,16 +67,18 @@ const CHECKLIST = [
   { t: "Passaporte válido", d: "Não pode estar vencido. RG e CNH brasileira não são aceitos." },
   { t: "Articles of Organization", d: "O PDF do estado, com o carimbo FILED. Está no Portal, em Documentos > Societário." },
   { t: "Carta do EIN (CP 575 ou 147C)", d: "Está no Portal, em Documentos > Fiscal (IRS)." },
-  { t: "Operating Agreement e Member Register assinados e datados", d: "Mostram que você é o dono da LLC. Nunca envie sem assinatura." },
-  { t: "Comprovante de residência dos últimos 90 dias", d: "Conta de luz, água, internet ou extrato bancário no seu nome, com o endereço completo." },
-  { t: "Extrato da sua conta pessoal", d: "Pode ser de banco brasileiro. Mostra de onde vem o primeiro depósito." },
-  { t: "Site da empresa no ar", d: "Mesmo simples, de preferência em inglês. Página em construção pesa contra." },
-  { t: "Descrição do negócio em inglês", d: "De 50 a 100 palavras: o que vende, para quem e de onde. A gente te ajuda a escrever." },
-  { t: "VPN desligada", d: "Aplique da sua internet normal." },
+  { t: "Operating Agreement assinado", d: "Mostra que você é o dono da LLC. Está no Portal, em Documentos > Societário." },
+  { t: "Lista dos seus fornecedores e de onde eles são", d: "Fábrica, fornecedor, plataforma ou freelancer para quem você vai pagar. O país de cada um importa (veja a aba Atividade)." },
+];
+
+const IF_ASKED = [
+  { t: "Comprovante de endereço", d: "Conta de luz, água, internet, fatura de cartão ou extrato com o seu nome e endereço." },
+  { t: "Extrato da sua conta pessoal", d: "Se a Mercury perguntar de onde vem o primeiro depósito." },
+  { t: "Carta de pré-faturamento", d: "Se a empresa ainda não vende, uma carta curta explicando isso. A gente prepara para você." },
 ];
 
 const DESCRIPTION_EXAMPLE =
-  "EXAMPLE LLC is a Wyoming e-commerce company that sells home and kitchen products online through its Shopify store (www.example.com). We source products from U.S. and international suppliers and sell to consumers in the United States. The business is managed remotely by its sole member, who lives in Brazil. The Mercury account will be used to receive Shopify payouts and to pay suppliers, apps and advertising.";
+  "EXAMPLE LLC is a Wyoming e-commerce company that sells home and kitchen products online through its Shopify store (www.example.com) to consumers in the United States. Orders ship from our supplier's fulfillment center in the United States. The business is managed remotely by its sole member, who lives in Brazil. The Mercury account will be used to receive Shopify payouts and to pay suppliers, apps and advertising.";
 
 const STEPS: Step[] = [
   {
@@ -144,9 +146,8 @@ const STEPS: Step[] = [
       },
       {
         label: "Website",
-        what: "O endereço do site da empresa.",
+        what: "O site da empresa, se você tiver. Se não tiver, pode deixar em branco ou colocar o Instagram da empresa.",
         example: "www.example.com",
-        watch: "Site fora do ar ou \"em construção\" pesa contra a aprovação.",
       },
       {
         label: "Industry",
@@ -159,7 +160,7 @@ const STEPS: Step[] = [
         what: "Em inglês: o que você vende, para quem e de onde a empresa é administrada.",
         example: DESCRIPTION_EXAMPLE,
         watch:
-          "Adapte para o seu negócio real. Só escreva que vende para clientes nos EUA se isso for verdade: a Mercury pode pedir prova depois.",
+          "Adapte para o seu negócio real. Tudo o que você escrever aqui tem que bater com as respostas das próximas etapas. Exemplo: não escreva \"made in the USA\" se o fornecedor é de outro país.",
       },
     ],
   },
@@ -242,8 +243,8 @@ const STEPS: Step[] = [
       },
       {
         label: "Residential address",
-        what: "Onde você mora hoje, igual ao comprovante de residência.",
-        watch: "Sem caixa postal. Tem que bater com o documento que você vai enviar.",
+        what: "Onde você mora hoje.",
+        watch: "Sem caixa postal. Se a Mercury pedir comprovante, o endereço tem que ser o mesmo.",
       },
       {
         label: "ID document",
@@ -286,12 +287,12 @@ const STEPS: Step[] = [
       },
       {
         label: "Ownership documents",
-        what: "Operating Agreement e Member Register, assinados e datados.",
-        watch: "Nunca envie documento sem assinatura ou com a data em branco.",
+        what: "Operating Agreement assinado, se houver campo para documentos adicionais.",
+        watch: "Nunca envie documento sem assinatura.",
       },
       {
         label: "Proof of address",
-        what: "Se pedirem: conta de consumo ou extrato bancário dos últimos 90 dias, no seu nome.",
+        what: "Só se pedirem: conta de consumo, fatura de cartão ou extrato com o seu nome e endereço.",
       },
     ],
   },
@@ -335,13 +336,21 @@ const STEPS: Step[] = [
         label: "Where will your first deposits come from?",
         what: "Self, se o dinheiro vem da sua conta pessoal.",
         example: "Self",
-        watch: "Tenha o extrato pessoal pronto para mostrar a origem.",
+        watch: "Se a Mercury pedir, ela pode solicitar um extrato da sua conta pessoal mostrando a origem.",
       },
       {
-        label: "Countries of activity",
-        what: "Os países onde você realmente vende ou compra.",
-        watch:
-          "Negócio com país da lista proibida da Mercury também é motivo de recusa. Na dúvida, fale com a gente.",
+        label: "Countries you operate in / suppliers",
+        what: "Os países onde você vende, compra ou para onde vai mandar dinheiro, incluindo o país do seu fornecedor ou fábrica.",
+        watch: (
+          <>
+            A Mercury recusa empresas que fazem negócio com países da lista proibida dela, mesmo que
+            você more no Brasil. Essa lista inclui países da Europa, como <b>Letônia</b> e{" "}
+            <b>Croácia</b>, além de Ucrânia, Filipinas, Vietnã, Indonésia, Paquistão e Nigéria, entre
+            outros. Antes de aplicar, mande para a gente o nome e o país do seu fornecedor. Se for um
+            desses, o caminho é outro banco.
+          </>
+        ),
+        danger: true,
       },
     ],
   },
@@ -354,7 +363,9 @@ const ERRORS = [
   "Mandar RG ou CNH em vez de passaporte, ou passaporte vencido.",
   "Responder que não tem nem pretende ter operações nos EUA.",
   "Nome diferente entre passaporte, EIN e documentos (por exemplo, faltando um sobrenome).",
-  "Descrição vaga do negócio e site fora do ar.",
+  "Ter fornecedor, fábrica ou parceiro em país da lista proibida (ex.: Letônia, Croácia, Ucrânia, Filipinas).",
+  "Descrição que não bate com as respostas seguintes (ex.: \"made in the USA\" com fornecedor de outro país).",
+  "Descrição vaga do negócio.",
   "Aplicar com VPN ligada.",
   "Deixar uma IA (ChatGPT, Claude etc.) preencher sozinha, sem conferir campo por campo.",
 ];
@@ -413,11 +424,12 @@ function GuiaMercury() {
             <div className="flex gap-3">
               <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
               <div className="text-sm sm:text-base">
-                <p className="font-bold text-destructive">O erro nº 1 que reprova brasileiros</p>
+                <p className="font-bold text-destructive">O que mais reprova sem você perceber</p>
                 <p className="mt-1 text-foreground/90">
-                  Marcar <b>Brazil</b> no país onde a empresa foi formada. Sua LLC foi formada nos{" "}
-                  <b>Estados Unidos</b>. Se você marcar Brasil, a Mercury recusa automaticamente com a
-                  mensagem <i>"we don't provide services to customers in your country"</i>.
+                  Fornecedor ou parceiro em um país da lista proibida da Mercury (como <b>Letônia</b> ou{" "}
+                  <b>Croácia</b>). Mesmo morando no Brasil e com tudo certo, a Mercury recusa com a
+                  mensagem <i>"we don't provide services to customers in your country"</i>. Confira o
+                  país do seu fornecedor com a gente antes de aplicar.
                 </p>
               </div>
             </div>
@@ -656,7 +668,7 @@ function Checklist() {
         icon={ClipboardCheck}
         n="✓"
         title="Antes de começar"
-        intro="Separe tudo isso antes de abrir o formulário. Marque cada item quando estiver na sua mão."
+        intro="Só isso. Marque cada item quando estiver na sua mão."
       />
       <div className="mt-6 surface-card divide-y divide-border">
         {CHECKLIST.map((c, i) => (
@@ -682,6 +694,23 @@ function Checklist() {
             </span>
           </button>
         ))}
+      </div>
+      <div className="mt-6 surface-card p-5">
+        <p className="font-display font-bold">Só se a Mercury pedir</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Não precisa separar antes. Às vezes, durante a análise, a Mercury pede um destes itens por
+          e-mail. Se pedir, fale com a gente e envie.
+        </p>
+        <ul className="mt-3 grid gap-2 text-sm">
+          {IF_ASKED.map((c) => (
+            <li key={c.t} className="flex gap-2">
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+              <span>
+                <b>{c.t}:</b> <span className="text-muted-foreground">{c.d}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
       <div
         className={cn(

@@ -166,7 +166,7 @@ export const TUTORIALS: Tutorial[] = [
     steps: [
       "O banco é obrigado por regra de compliance a identificar quem tem 25% ou mais da empresa antes de abrir a conta.",
       "Se a sua LLC é de Wyoming ou do Novo México, o Articles of Organization NÃO traz o nome de nenhum sócio. É a privacidade desses estados. Quem mostra que você é o dono é a carta do EIN e os documentos internos da empresa.",
-      "Por isso, envie a cadeia completa de propriedade: Articles (a empresa existe) + EIN Letter + Operating Agreement (você é o dono, e com qual percentual) + Member Register (a lista oficial de sócios), todos assinados e datados.",
+      "Por isso, tenha à mão: Articles (a empresa existe) + EIN Letter + Operating Agreement assinado (você é o dono, e com qual percentual).",
       "Os documentos estão na aba Documentos, categoria Societário. Baixe todos antes de começar a aplicação.",
       "No formulário, o país onde a empresa foi formada é sempre United States. Sua LLC foi formada nos EUA, mesmo que você more no Brasil. Marcar Brazil faz o banco recusar na hora.",
       "O segundo motivo mais comum de recusa é o endereço. Endereço de agente registrado ou de escritório virtual costuma servir como endereço legal da empresa, mas vários bancos não aceitam como endereço operacional nem como endereço residencial do sócio.",
@@ -180,11 +180,12 @@ export const TUTORIALS: Tutorial[] = [
     title: "Abrindo conta na Mercury",
     summary: "Banco digital americano que aceita LLC de não residentes, sem taxa mensal.",
     steps: [
-      "Antes de tudo, abra o guia completo (botão abaixo) e separe os itens da aba \"Antes de começar\": passaporte, documentos assinados, comprovante de residência e site no ar.",
+      "Antes de tudo, abra o guia completo (botão abaixo) e separe os itens da aba \"Antes de começar\": passaporte, Articles, carta do EIN, Operating Agreement e o país do seu fornecedor.",
+      "Se o seu fornecedor, fábrica ou parceiro for de um país da lista proibida da Mercury (como Letônia ou Croácia), fale com a gente antes: a Mercury recusa e o caminho é outro banco.",
       'Acesse mercury.com e escolha a conta Business (nunca a Personal).',
       "Em Country of incorporation, marque United States. Nunca Brazil.",
       "Em Legal address, use o endereço dos Articles. Em Physical address, use o endereço da sua casa (no Brasil, se você mora aí). Nunca o endereço do agente ou da caixa virtual.",
-      "Envie o passaporte (RG e CNH não são aceitos), Articles, EIN Letter, Operating Agreement e Member Register.",
+      "Envie o passaporte (RG e CNH não são aceitos), Articles, EIN Letter e, se houver campo, o Operating Agreement.",
       "Na pergunta sobre operações nos EUA, responda a verdade: \"Yes\" ou \"No, but I plan in the next 6 months\" se você tem plano real de atender o mercado americano.",
       "Se pedirem comprovante ou mais detalhes, ou se a conta for negada, fale com a gente antes de responder ou aplicar de novo.",
     ],
