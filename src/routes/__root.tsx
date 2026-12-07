@@ -17,17 +17,23 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Esse endereço não existe ou mudou de lugar. Volte pro início ou fale com a gente no WhatsApp.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar pro início
           </Link>
+          <a
+            href="https://wa.me/18572924040"
+            className="ml-2 inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Falar no WhatsApp
+          </a>
         </div>
       </div>
     </div>
@@ -45,10 +51,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Essa página não carregou
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Deu um erro do nosso lado. Tente de novo ou volte pro início.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -58,13 +64,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Tentar de novo
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Voltar pro início
           </a>
         </div>
       </div>
@@ -80,12 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "DestravaUSA" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { property: "og:title", content: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { name: "twitter:title", content: "DestravaUSA — Abra e legalize sua empresa nos EUA, morando aqui ou no Brasil" },
-      { name: "description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
-      { property: "og:description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
-      { name: "twitter:description", content: "LLC nos EUA em 5 a 10 dias úteis, dependendo do estado: endereço fiscal, registered agent e conta bancária comercial. Mesmo sem SSN ou ITIN, 100% em português." },
+      { title: "Abrir LLC nos EUA em português | DestravaUSA" },
+      { property: "og:title", content: "Abrir LLC nos EUA em português | DestravaUSA" },
+      { name: "twitter:title", content: "Abrir LLC nos EUA em português | DestravaUSA" },
+      { name: "description", content: "Abra sua LLC nos EUA em 4 a 8 dias úteis, morando aqui ou no Brasil. Número fiscal (EIN), agente registrado e apoio pra conta no banco, tudo em português pelo WhatsApp." },
+      { property: "og:description", content: "Abra sua LLC nos EUA em 4 a 8 dias úteis, morando aqui ou no Brasil. Número fiscal (EIN), agente registrado e apoio pra conta no banco, tudo em português pelo WhatsApp." },
+      { name: "twitter:description", content: "Abra sua LLC nos EUA em 4 a 8 dias úteis, morando aqui ou no Brasil. Número fiscal (EIN), agente registrado e apoio pra conta no banco, tudo em português pelo WhatsApp." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1ba33e34-be62-4b8c-a73e-4f7bf0c84f47" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1ba33e34-be62-4b8c-a73e-4f7bf0c84f47" },
     ],
@@ -118,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
