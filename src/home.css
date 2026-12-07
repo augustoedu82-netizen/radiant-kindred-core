@@ -239,8 +239,7 @@
 .home .owner .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .home .owner .pics img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .home .owner .pics .big{grid-column:span 2;aspect-ratio:4/3;object-position:50% 40%}
-.home .owner .pics .wide{grid-column:span 2;aspect-ratio:16/9;object-position:50% 62%}
-@media (max-width:699px){.home .owner .pics .wide{display:none}}
+.home .owner .pics .half{aspect-ratio:4/5;object-position:50% 45%}
 .home .owner .pics figcaption{grid-column:span 2;font-size:.8rem;color:var(--ink-2)}
 .home .owner .pics figure{display:contents}
 .home .owner .lead{color:var(--ink-2);max-width:32em}
