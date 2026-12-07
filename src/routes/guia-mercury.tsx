@@ -28,7 +28,7 @@ export const Route = createFileRoute("/guia-mercury")({
       {
         name: "description",
         content:
-          "Passo a passo, campo por campo, para abrir a conta da sua LLC na Mercury morando no Brasil, sem os erros que mais causam recusa.",
+          "Passo a passo, campo por campo, para abrir a conta da sua LLC na Mercury morando no Brasil, em Portugal ou em outro país, sem os erros que mais causam recusa.",
       },
       { property: "og:title", content: "Guia Mercury: como preencher sem erro | DestravaUSA" },
       {
@@ -64,10 +64,10 @@ type Step = {
 };
 
 const CHECKLIST = [
-  { t: "Passaporte válido", d: "Não pode estar vencido. RG e CNH brasileira não são aceitos." },
+  { t: "Passaporte válido", d: "Não pode estar vencido. Use o passaporte mesmo que você tenha outro documento: RG e CNH brasileira não são aceitos." },
   { t: "Articles of Organization", d: "O PDF do estado, com o carimbo FILED. Está no Portal, em Documentos > Societário." },
   { t: "Carta do EIN (CP 575 ou 147C)", d: "Está no Portal, em Documentos > Fiscal (IRS)." },
-  { t: "Operating Agreement assinado", d: "Mostra que você é o dono da LLC. Está no Portal, em Documentos > Societário." },
+  { t: "Operating Agreement assinado", d: "Mostra que você é o dono da LLC. Está no Portal, em Documentos > Societário. Assine e coloque a data antes de aplicar: dá para assinar pelo celular." },
   { t: "Lista dos seus fornecedores e de onde eles são", d: "Fábrica, fornecedor, plataforma ou freelancer para quem você vai pagar. O país de cada um importa (veja a aba Atividade)." },
 ];
 
@@ -79,6 +79,9 @@ const IF_ASKED = [
 
 const DESCRIPTION_EXAMPLE =
   "EXAMPLE LLC is a Wyoming e-commerce company that sells home and kitchen products online through its Shopify store (www.example.com) to consumers in the United States. Orders ship from our supplier's fulfillment center in the United States. The business is managed remotely by its sole member, who lives in Brazil. The Mercury account will be used to receive Shopify payouts and to pay suppliers, apps and advertising.";
+
+const DESCRIPTION_SERVICES =
+  "EXAMPLE LLC is a Wyoming travel company. We sell group trips, expeditions and travel experiences online through our website (www.example.com), and we provide travel planning and logistics consulting to companies. Customer payments are processed through Stripe. We work with travel suppliers such as hotels, transport companies and local guides. The business is managed remotely by its sole member, who lives in Portugal.";
 
 const STEPS: Step[] = [
   {
@@ -140,7 +143,7 @@ const STEPS: Step[] = [
       },
       {
         label: "Phone number",
-        what: "Seu celular com o código do país.",
+        what: "Seu celular com o código do país (+55 no Brasil, +351 em Portugal).",
         example: "+55 31 99999-9999",
         watch: "Use um número que você atende de verdade. A Mercury pode ligar ou mandar código.",
       },
@@ -161,6 +164,12 @@ const STEPS: Step[] = [
         example: DESCRIPTION_EXAMPLE,
         watch:
           "Adapte para o seu negócio real. Tudo o que você escrever aqui tem que bater com as respostas das próximas etapas. Exemplo: não escreva \"made in the USA\" se o fornecedor é de outro país.",
+      },
+      {
+        label: "Business description (serviços)",
+        what: "Se a sua empresa vende serviço (viagens, consultoria, marketing, aulas), use este modelo e troque pelos seus dados.",
+        example: DESCRIPTION_SERVICES,
+        watch: "Cite os países reais dos seus fornecedores se a Mercury perguntar. Não diga que a operação é nos EUA se não for.",
       },
     ],
   },
@@ -191,8 +200,8 @@ const STEPS: Step[] = [
         label: "Physical address",
         what: (
           <>
-            O endereço de onde você <b>realmente administra a empresa</b>. Se você mora no Brasil:
-            o endereço da sua casa no Brasil.
+            O endereço de onde você <b>realmente administra a empresa</b>: o endereço da sua casa,
+            no Brasil, em Portugal ou no país onde você mora.
           </>
         ),
         example: "Rua Exemplo, 123, Bairro, Cidade - UF, 00000-000, Brazil",
@@ -243,7 +252,7 @@ const STEPS: Step[] = [
       },
       {
         label: "Residential address",
-        what: "Onde você mora hoje.",
+        what: "Onde você mora hoje, no país onde você mora.",
         watch: "Sem caixa postal. Se a Mercury pedir comprovante, o endereço tem que ser o mesmo.",
       },
       {
@@ -427,7 +436,7 @@ function GuiaMercury() {
                 <p className="font-bold text-destructive">O que mais reprova sem você perceber</p>
                 <p className="mt-1 text-foreground/90">
                   Fornecedor ou parceiro em um país da lista proibida da Mercury (como <b>Letônia</b> ou{" "}
-                  <b>Croácia</b>). Mesmo morando no Brasil e com tudo certo, a Mercury recusa com a
+                  <b>Croácia</b>). Mesmo morando no Brasil ou em Portugal e com tudo certo, a Mercury recusa com a
                   mensagem <i>"we don't provide services to customers in your country"</i>. Confira o
                   país do seu fornecedor com a gente antes de aplicar.
                 </p>
@@ -500,7 +509,7 @@ function GuiaMercury() {
               title="Depois de enviar"
               intro="A resposta costuma chegar por e-mail em poucos dias úteis."
             />
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               <InfoCard title="Pediram mais documentos?">
                 Fale com a gente antes de responder. Depois responda em até 24 horas, de forma curta e
                 objetiva, mandando exatamente o que pediram.
@@ -508,6 +517,11 @@ function GuiaMercury() {
               <InfoCard title="Foi aprovado?">
                 Use a conta só para a atividade que você descreveu. Evite depósitos grandes sem
                 explicação e transferências para países de risco.
+              </InfoCard>
+              <InfoCard title="Precisa receber em euros?">
+                A Mercury é uma conta em dólar. Ela recebe transferências internacionais em outras
+                moedas, mas não dá IBAN europeu para receber por SEPA. Se os seus clientes pagam em
+                euro, abra também uma conta Wise Business para a LLC, com os mesmos documentos.
               </InfoCard>
               <InfoCard title="Foi negado?">
                 Não aplique de novo no impulso. Mande o e-mail da recusa para a gente: descobrimos o
