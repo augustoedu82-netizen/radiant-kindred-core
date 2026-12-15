@@ -10,9 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as GuiaMercuryRouteImport } from './routes/guia-mercury'
+import { Route as GuiasRouteImport } from './routes/guias'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -24,6 +26,11 @@ import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -39,6 +46,11 @@ const EntrarRoute = EntrarRouteImport.update({
 const GuiaMercuryRoute = GuiaMercuryRouteImport.update({
   id: '/guia-mercury',
   path: '/guia-mercury',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasRoute = GuiasRouteImport.update({
+  id: '/guias',
+  path: '/guias',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -82,9 +94,11 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/admin': typeof AdminRouteWithChildren
   '/entrar': typeof EntrarRoute
   '/guia-mercury': typeof GuiaMercuryRoute
+  '/guias': typeof GuiasRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -95,8 +109,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/entrar': typeof EntrarRoute
   '/guia-mercury': typeof GuiaMercuryRoute
+  '/guias': typeof GuiasRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -108,9 +124,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/admin': typeof AdminRouteWithChildren
   '/entrar': typeof EntrarRoute
   '/guia-mercury': typeof GuiaMercuryRoute
+  '/guias': typeof GuiasRoute
   '/mcp': typeof McpRoute
   '/portal': typeof PortalRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -123,9 +141,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/admin'
     | '/entrar'
     | '/guia-mercury'
+    | '/guias'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -136,8 +156,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$slug'
     | '/entrar'
     | '/guia-mercury'
+    | '/guias'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -148,9 +170,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$slug'
     | '/admin'
     | '/entrar'
     | '/guia-mercury'
+    | '/guias'
     | '/mcp'
     | '/portal'
     | '/.mcp/list-tools'
@@ -162,9 +186,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRoute
   AdminRoute: typeof AdminRouteWithChildren
   EntrarRoute: typeof EntrarRoute
   GuiaMercuryRoute: typeof GuiaMercuryRoute
+  GuiasRoute: typeof GuiasRoute
   McpRoute: typeof McpRoute
   PortalRoute: typeof PortalRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -179,6 +205,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -200,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/guia-mercury'
       fullPath: '/guia-mercury'
       preLoaderRoute: typeof GuiaMercuryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias': {
+      id: '/guias'
+      path: '/guias'
+      fullPath: '/guias'
+      preLoaderRoute: typeof GuiasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -268,9 +308,11 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRoute,
   AdminRoute: AdminRouteWithChildren,
   EntrarRoute: EntrarRoute,
   GuiaMercuryRoute: GuiaMercuryRoute,
+  GuiasRoute: GuiasRoute,
   McpRoute: McpRoute,
   PortalRoute: PortalRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

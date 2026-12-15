@@ -378,7 +378,9 @@
 .home footer .logo{color:var(--white)}
 .home footer p{max-width:86ch;line-height:1.55;font-size:.82rem;grid-column:1/-1;padding-top:18px;border-top:1px solid var(--lineD)}
 .home footer .links{justify-self:end;display:flex;flex-wrap:wrap;gap:6px 22px}
-.home footer .links a:hover{color:var(--white)}
+.home footer a:hover{color:var(--white)}
+.home footer .guides{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:16px;border-top:1px solid var(--lineD)}
+.home footer .guides b{color:var(--white);font-weight:700}
 @media (min-width:761px){
 .home footer{padding-bottom:40px}
 }
