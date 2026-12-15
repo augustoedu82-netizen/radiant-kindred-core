@@ -1,76 +1,171 @@
-// Comportamento da home (vídeos, calculadora por estado, barra do WhatsApp). Gerado a partir do preview.
+// Comportamento da home (redesign v2): vídeo, público, preço por estado, efeitos. Gerado a partir da prévia.
+const ASSETS='/home/';
 export function initHome(){
-let ioR=null;
+  const root=document.querySelector('.home');
+  const $=(s,el=root)=>el.querySelector(s), $$=(s,el=root)=>[...el.querySelectorAll(s)];
+  const off=[]; const on=(el,ev,fn,opt)=>{el.addEventListener(ev,fn,opt);off.push(()=>el.removeEventListener(ev,fn,opt))};
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // ?efeitos=1 no endereço força todos os efeitos, mesmo com "reduzir movimento" ligado no aparelho.
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches&&!/[?&]efeitos=1/.test(location.search);
+  root.classList.add('js-on'); root.classList.toggle('calm',calm); if(fine)root.classList.add('js-fine');
 
-const WA='https://wa.me/18572924040';
-const wa=m=>WA+'?text='+encodeURIComponent(m);
-const DEF=wa('Oi Eduardo, quero abrir minha LLC nos EUA.');
-document.querySelectorAll('a.wa').forEach(a=>{if(a.id!=='stateCta')a.href=DEF});
+  // título entra palavra por palavra
+  const h1=$('h1.split'); let wi=0;
+  const wrapWords=node=>[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='w';w.style.setProperty('--i',wi++);const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});n.replaceWith(f)}
+    else if(n.nodeType===1)wrapWords(n)});
+  if(h1&&!h1.querySelector('.w')){wrapWords(h1);requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('in')))}
 
-const clients=[
- {n:'Douglas',r:'Drywall · Massachusetts',t:'Ia perder um contrato de drywall por não ter LLC. Abriu a tempo e fechou o serviço.',v:'douglas',d:'0:16'},
- {n:'Juan',r:'Pintura · Rhode Island',t:'Abriu a empresa de pintura dele com a gente.',v:'juan',d:'0:25'},
- {n:'Osvaldo',r:'Pintura · Boston',t:'Empresa de pintura aberta rápido, sem dor de cabeça com papelada.',v:'osvaldo',d:'0:21'}];
-document.getElementById('walks').innerHTML=clients.map(c=>`<figure class="walk"><div class="walk-frame"><video src="/home/${c.v}.mp4" poster="/home/${c.v}.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Assistir ${c.n}, ${c.d}"><span><svg><use href="#play"/></svg></span></button><span class="dur">${c.d}</span></div><figcaption><b>${c.n}</b><span class="cap">${c.r}</span>${c.t}</figcaption></figure>`).join('')+
- `<a class="walk walk-cta" href="${DEF}"><div class="walk-frame"><span class="cap">Próximo vídeo</span><b>Pode ser o seu</b><span class="t">Manda seu nome e o estado. Em 4 a 8 dias úteis a empresa está aberta.</span><span class="btn btn-gold"><svg><use href="#wa"/></svg>Começar</span></div></a>`;
-document.querySelectorAll('.walk .play').forEach(b=>b.addEventListener('click',()=>{const w=b.closest('.walk'),v=w.querySelector('video');document.querySelectorAll('.walk video').forEach(o=>{if(o!==v){o.pause()}});v.controls=true;w.classList.add('is-playing');v.play().catch(()=>{})}));
+  // menu do celular
+  const burger=$('#burger');
+  const menu=open=>{root.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')};
+  on(burger,'click',()=>menu(!root.classList.contains('menu-open')));
+  $$('.mmenu a').forEach(a=>on(a,'click',()=>menu(false)));
 
-const steps=[
- ['Você manda seus dados','Passaporte, endereço e o nome da empresa. Uns 10 minutos, pelo WhatsApp.'],
- ['A gente prepara tudo','Documentos revisados antes de protocolar, pra não voltar com erro.'],
- ['Registro no estado','Protocolamos e acompanhamos até a aprovação.'],
- ['EIN e conta no banco','Pedimos o EIN, o "CNPJ americano", e preparamos a aplicação no banco.']];
-document.getElementById('steps').innerHTML=steps.map((s,i)=>`<li><span class="num">Passo ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+  // ── WhatsApp: a mensagem muda com o público, o pacote e o estado ──
+  const WA='https://wa.me/18572924040', wa=m=>WA+'?text='+encodeURIComponent(m);
+  const AUD={
+    br:{sub:'Receba em dólar numa conta americana e libere Stripe e Shopify Payments. Sem visto, sem viagem, sem SSN.',chips:['E-commerce','Infoproduto','SaaS','Serviços'],where:'Abrimos nos 50 estados. Wyoming, Novo México e Delaware são os mais escolhidos por quem vende do Brasil.',msg:'Oi Eduardo, vendo do Brasil e quero abrir minha LLC.'},
+    us:{sub:'Pegue contrato direto com a construtora, emita invoice da sua empresa e pare de receber cheque no nome dos outros. Mesmo sem SSN ou ITIN.',chips:['Pintura','Drywall','Limpeza','Construção'],where:'Abrimos no estado onde você trabalha: Massachusetts, Flórida, Nova Jersey ou qualquer outro dos 50. O total do seu estado você sabe antes de pagar.',msg:'Oi Eduardo, moro nos EUA e quero abrir minha LLC.'}};
+  const ST={
+    wy:{n:'Wyoming',em:'em Wyoming',fee:103,year:60,yl:'US$ 60 de annual report'},
+    nm:{n:'Novo México',em:'no Novo México',fee:50,year:0,yl:'sem annual report'},
+    fl:{n:'Flórida',em:'na Flórida',fee:125,year:138.75,yl:'US$ 138,75 de annual report'},
+    de:{n:'Delaware',em:'em Delaware',fee:110,year:300,yl:'US$ 300 de imposto anual'},
+    xx:{n:'outro estado'}};
+  let aud='br', st='wy';
+  const money=v=>'US$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
+  function links(){
+    $$('a.wa').forEach(a=>{
+      const plan=a.dataset.planName;
+      a.href=wa(a.dataset.msg||(plan?`Oi Eduardo, quero abrir minha LLC no pacote ${plan}${st==='xx'?'':' '+ST[st].em}.`:AUD[aud].msg));
+    });
+  }
+  function setAud(k){
+    aud=k;
+    $$('.seg button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.aud===k)));
+    $('#audSub').textContent=AUD[k].sub;
+    $('#audChips').innerHTML=AUD[k].chips.map(c=>`<span>${c}</span>`).join('');
+    $('#audWhere span').textContent=AUD[k].where;
+    links();
+  }
+  $$('.seg button').forEach(b=>on(b,'click',()=>setAud(b.dataset.aud)));
 
-const setup=[['Registro no estado','Articles of Organization, o documento que cria a empresa.'],['Operating Agreement','O contrato social da LLC, com as regras e o dono.'],['EIN','O número fiscal. Sem ele, banco nenhum abre conta.'],['Agente registrado, 1 ano','O endereço oficial que recebe as cartas do governo.'],['Endereço comercial','Nos EUA, com a correspondência digitalizada.'],['Abertura da conta','Aplicação pronta no Mercury, Relay ou Wise.']];
-const yearly=[['Agente registrado','Renovação por mais 1 ano.'],['Annual report','A gente entrega no prazo. A taxa do estado entra no total acima.'],['Form 5472','A declaração de dono estrangeiro, obrigatória mesmo sem lucro.'],['Aviso de prazos','Você é avisado antes de cada vencimento, na Área do cliente.']];
-const li=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
-document.getElementById('setup').innerHTML=li(setup);document.getElementById('yearly').innerHTML=li(yearly);
+  // ── preço por estado (a taxa de Wyoming já está no valor base) ──
+  function setState(k){
+    st=k; const s=ST[k];
+    $$('.states button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.st===k)));
+    $$('[data-plan]').forEach(el=>{
+      const base=+el.dataset.plan;
+      el.textContent=k==='xx'?base+'+':base+(s.fee-ST.wy.fee);
+    });
+    $$('.plan .inc').forEach(el=>el.textContent=k==='xx'?'a partir de · total antes de pagar':'uma vez só · taxa do estado incluída');
+    $('#stateNote').textContent=k==='xx'?'Atendemos os 50 estados. Você recebe o total exato do seu estado antes de pagar.':
+      k==='wy'?'Valores para Wyoming, com a taxa de registro do estado incluída.':
+      `Valores para ${s.n}: a taxa do estado é ${money(s.fee)}, ${s.fee>ST.wy.fee?money(s.fee-ST.wy.fee)+' a mais':money(ST.wy.fee-s.fee)+' a menos'} que em Wyoming.`;
+    $('#keepVal').textContent=k==='xx'?'a partir de US$ 160':money(160+s.year);
+    $('#keepNote').textContent=k==='xx'?'US$ 160 do serviço mais o que o seu estado cobrar por ano. Valores do estado podem ser reajustados sem aviso.':
+      `${s.em[0].toUpperCase()+s.em.slice(1)}: US$ 160 do serviço + ${s.yl}. Valores do estado são aproximados e podem ser reajustados pelo estado sem aviso.`;
+    links();
+  }
+  $$('.states button').forEach(b=>on(b,'click',()=>setState(b.dataset.st)));
 
-const STATES=[['Wyoming',103,'Mais escolhido',60,'annual report'],['Novo México',50,'Sem annual report',0,''],['Flórida',125,'Pra quem opera nos EUA',138.75,'annual report'],['Delaware',110,'Pra quem busca investidor',300,'imposto anual do estado'],['Outro estado',null,'Os 50 estados',null,'']];
-const YSERV=160,usdc=n=>'US$ '+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
-const yT=document.getElementById('yTotal'),yS=document.getElementById('ySplit');
-const SERV=290,usd=n=>'US$ '+n;
-const sEl=document.getElementById('states'),note=document.getElementById('stateNote'),cta=document.getElementById('stateCta'),tot=document.getElementById('total'),split=document.getElementById('split');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=393,raf=0;
-const count=to=>{cancelAnimationFrame(raf);if(still){cur=to;tot.textContent=usd(to);return}const from=cur,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);cur=Math.round(from+(to-from)*e);tot.textContent=usd(cur);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
-const pick=n=>{const st=STATES.find(x=>x[0]===n),fee=st[1],other=fee===null;
- sEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===n));
- if(other){cancelAnimationFrame(raf);tot.textContent='US$ 290 +';split.textContent='taxa do estado, que a gente te passa antes';note.textContent='Abrimos nos 50 estados. Manda o seu e a gente confirma a taxa antes de você pagar.'}
- else{count(SERV+fee);split.textContent=usd(SERV)+' serviço + '+usd(fee)+' taxa do estado*';note.textContent=n+': '+usd(SERV)+' + '+usd(fee)+' = '+usd(SERV+fee)+' no total.'}
- const af=st[3],al=st[4];
- if(af===null){yT.innerHTML='US$ 160 +';yS.textContent='taxa anual do estado, que a gente te passa antes'}
- else if(af===0){yT.innerHTML='US$ 160<small>/ano</small>';yS.textContent=n+' não cobra annual report: só o serviço.'}
- else{yT.innerHTML=usdc(YSERV+af)+'<small>/ano</small>';yS.textContent='US$ 160 serviço + '+usdc(af)+' '+al+'*'}
- cta.querySelector('span').textContent=other?'Consultar meu estado':'Quero abrir em '+n;
- cta.href=wa(other?'Oi Eduardo, quero abrir minha LLC. Vocês atendem o meu estado?':'Oi Eduardo, quero abrir minha LLC em '+n+'.')};
-sEl.innerHTML=STATES.map(x=>`<button type="button" data-s="${x[0]}">${x[0]}<small>${x[2]}</small></button>`).join('');
-sEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.s)});pick('Wyoming');
+  // ── depoimentos ──
+  const clients=[
+    {n:'Douglas',r:'Drywall · Massachusetts',t:'Ia perder um contrato de drywall por não ter LLC. Abriu a tempo e fechou o serviço.',v:'douglas',d:'0:16'},
+    {n:'Juan',r:'Pintura · Rhode Island',t:'Abriu a empresa de pintura dele com a gente.',v:'juan',d:'0:25'},
+    {n:'Osvaldo',r:'Pintura · Boston',t:'Empresa de pintura aberta rápido, sem dor de cabeça com papelada.',v:'osvaldo',d:'0:21'}];
+  $('#walks').innerHTML=clients.map((c,i)=>`<figure class="walk rv" style="--d:${i}"><div class="walk-frame" data-cursor="Assistir"><video src="${ASSETS}${c.v}.mp4" poster="${ASSETS}${c.v}.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Assistir ${c.n}, ${c.d}"><span><svg><use href="#play"/></svg></span></button><span class="dur">${c.d}</span></div><figcaption><b>${c.n}</b><small>${c.r}</small>${c.t}</figcaption></figure>`).join('')+
+    `<div class="walk walk-cta rv" style="--d:3"><div class="walk-frame"><h3>O próximo pode ser o seu</h3><p>Manda seu nome e o estado. Em 4 a 8 dias úteis a empresa está aberta.</p><a class="btn btn-gold wa" href="#"><svg class="i"><use href="#wa"/></svg>Começar</a></div></div>`;
 
-const faqs=[
- ['Quanto fica no total?','US$ 290 do nosso serviço mais a taxa que o estado cobra pra registrar a empresa, paga direto ao estado. Valores aproximados: Wyoming US$ 103, Novo México US$ 50, Flórida US$ 125 e Delaware US$ 110. Pra outro estado, a gente te passa o valor antes de você pagar.'],
- ['Quanto custa manter por ano?','US$ 160 do nosso serviço mais o que o estado cobra por ano. Valores aproximados: Wyoming US$ 60 de annual report, Flórida US$ 138,75 de annual report, Delaware US$ 300 de imposto anual. Novo México não cobra annual report.'],
- ['Preciso ir aos EUA ou ter visto?','Não. É tudo remoto, sem visto, green card ou viagem. Estrangeiro pode ser dono de 100% de uma LLC.'],
- ['Vou pagar imposto nos EUA?','A LLC repassa o resultado pro dono. Em muitos casos de não residente sem atividade nos EUA não há imposto federal de renda, mas o Form 5472 é obrigatório todo ano. Cada caso é diferente: vale falar com um contador sobre o seu.'],
- ['Consigo abrir conta no banco de verdade?','Sim. Preparamos a documentação e a aplicação no Mercury, Relay ou Wise, que aceitam empresas de não residentes. A aprovação final é do banco.'],
- ['Como eu pago?','Por Pix ou Zelle.']];
-document.getElementById('faq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+  // ── vídeo da primeira tela ──
+  // Abre tocando sem som (prévia). Um toque reinicia com som, o botão some e
+  // só fica a barra de progresso. Outro toque pausa. No fim, volta à prévia.
+  const hero=$('#heroVideo'), card=$('#heroCard'), sound=$('#heroSound'), soundTxt=$('span',sound), bar=$('.vbar span',card);
+  const stopOthers=v=>$$('video').forEach(o=>{if(o!==v&&o!==hero&&!o.paused)o.pause()});
+  const preview=txt=>{card.classList.remove('live','paused');hero.muted=true;hero.loop=true;soundTxt.textContent=txt;card.dataset.cursor='Ouvir';hero.play().catch(()=>{})};
+  const resume=()=>{card.classList.remove('paused');card.dataset.cursor='Pausar';hero.play().catch(()=>{})};
+  const goLive=()=>{stopOthers(hero);hero.loop=false;hero.muted=false;hero.currentTime=0;card.classList.add('live');resume()};
+  on(card,'click',()=>{
+    if(!card.classList.contains('live'))return goLive();
+    if(hero.paused)return resume();
+    hero.pause();card.classList.add('paused');soundTxt.textContent='Continuar';card.dataset.cursor='Continuar';
+  });
+  on(hero,'timeupdate',()=>{bar.style.transform=`scaleX(${hero.duration?hero.currentTime/hero.duration:0})`});
+  on(hero,'ended',()=>preview('Ver de novo · 37 s'));
+  on(hero,'playing',()=>card.classList.add('ready'));
+  if(hero.readyState>2)card.classList.add('ready');
+  preview('Assistir com som · 37 s');
 
-const hv0=document.getElementById('heroVid'),hvid=hv0.querySelector('video');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){hvid.play().catch(()=>{})}
-document.getElementById('soundBtn').addEventListener('click',()=>{hvid.loop=false;hvid.muted=false;hvid.currentTime=0;hvid.controls=true;hv0.classList.add('live');hv0.scrollIntoView({block:'start',behavior:'smooth'});hvid.play().catch(()=>{})});
-document.getElementById('pmSteps').innerHTML=['Contrato assinado','Pagamento confirmado','Nome aprovado','LLC registrada no estado','EIN emitido','Operating Agreement','Conta bancária','Empresa pronta'].map((t,i)=>`<li class="${i<4?'d':i===4?'c':''}"><i>${i<4?'✓':''}</i>${t}</li>`).join('');
-const lb=document.getElementById('lb'),lv=lb.querySelector('video');
-document.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>{lv.src=b.dataset.lb;lb.classList.add('on');lv.play().catch(()=>{})}));
-const close=()=>{lv.pause();lb.classList.remove('on')};
-lb.querySelector('button').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});
-const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);
+  // ── depoimentos e vídeo da multa: um de cada vez, com controles depois do play ──
+  $$('.walk .play').forEach(btn=>on(btn,'click',()=>{
+    const fig=btn.closest('.walk'), v=$('video',fig);
+    stopOthers(v); if(card.classList.contains('live'))preview('Assistir com som · 37 s');
+    fig.classList.add('playing'); $('.walk-frame',fig).removeAttribute('data-cursor'); v.controls=true; v.play();
+  }));
 
-if(!still){document.querySelector('.home').classList.add('js');ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.sec-head .rule').forEach(r=>ioR.observe(r))}
-const bar=document.getElementById('mbar'),hero=document.getElementById('hero'),fin=document.querySelector('.final');
-let hv=true,fv=false;const upd=()=>bar.classList.toggle('on',!hv&&!fv);
-const ioH=new IntersectionObserver(([e])=>{hv=e.isIntersecting;upd()});ioH.observe(hero);
-const ioF=new IntersectionObserver(([e])=>{fv=e.isIntersecting;upd()});ioF.observe(fin);
+  // ── revelar ao rolar ──
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  $$('.rv').forEach(el=>io.observe(el));
 
-return ()=>{ioH.disconnect();ioF.disconnect();if(ioR)ioR.disconnect();document.removeEventListener('keydown',onKey)};
+  // ── contagem dos números ──
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; cio.unobserve(e.target);
+    const el=e.target, end=+el.dataset.count; if(calm){el.textContent=end;return}
+    const t0=performance.now(), dur=1400;
+    const tick=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  }),{threshold:.6});
+  $$('[data-count]').forEach(el=>cio.observe(el));
+
+  // ── menu fixo, barra do celular, voltar ao topo e trilho dos passos ──
+  const steps=$('#steps'), rail=$('.rail span',steps), stepEls=$$('.step',steps), dock=$('#dock'), totop=$('#totop'), fin=$('.final');
+  let raf=0;
+  const onScroll=()=>{ if(raf)return; raf=requestAnimationFrame(()=>{ raf=0;
+    const y=scrollY, vh=innerHeight;
+    root.classList.toggle('scrolled',y>12);
+    $('.prog').style.setProperty('--sp',(y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4));
+    const nearEnd=fin.getBoundingClientRect().top<vh*.9;
+    dock.classList.toggle('show',y>vh*.7&&!nearEnd);
+    totop.classList.toggle('show',y>vh*1.2);
+    const r=steps.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,(vh*.72-r.top)/(r.height||1)));
+    rail.parentElement.style.setProperty('--p',p.toFixed(3));
+    stepEls.forEach((s,i)=>s.classList.toggle('on',p>=i/stepEls.length+.04));
+  })};
+  on(window,'scroll',onScroll,{passive:true}); on(window,'resize',onScroll); onScroll();
+
+  // ── efeitos de mouse (só no computador) ──
+  if(fine){
+    // cursor próprio só em cima dos vídeos ("Ouvir", "Pausar", "Assistir")
+    const cur=$('#cursor'); let cx=0,cy=0,tx=0,ty=0,run=0;
+    const loop=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.setProperty('--cx',cx+'px');cur.style.setProperty('--cy',cy+'px');run=cur.classList.contains('on')||Math.abs(tx-cx)>.5?requestAnimationFrame(loop):0};
+    on(root,'pointermove',e=>{
+      const t=e.target.closest('[data-cursor]'); tx=e.clientX; ty=e.clientY;
+      if(t){if(!cur.classList.contains('on')){cx=tx;cy=ty}cur.textContent=t.dataset.cursor;cur.classList.add('on');if(!run)run=requestAnimationFrame(loop)}
+      else cur.classList.remove('on');
+    });
+    on(root,'pointerleave',()=>cur.classList.remove('on'));
+    // luz que segue o cursor nas áreas escuras
+    $$('.spot').forEach(el=>{
+      on(el,'pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');el.classList.add('lit')});
+      on(el,'pointerleave',()=>el.classList.remove('lit'));
+    });
+    if(!calm){
+    // botão magnético
+    $$('.mag').forEach(el=>{
+      on(el,'pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*10}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});
+      on(el,'pointerleave',()=>{el.style.transform=''});
+    });
+    // inclinação leve em cartões e na carta
+    $$('.tilt').forEach(el=>{
+      const rest=el.dataset.rest||'';
+      on(el,'pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(1100px) rotateY(${x*6}deg) rotateX(${-y*5}deg) translateY(-4px)`});
+      on(el,'pointerleave',()=>{el.style.transform=rest});
+    });
+    }
+  }
+
+  setAud('br'); setState('wy');
+  return ()=>{off.forEach(f=>f());io.disconnect();cio.disconnect();root.classList.remove('js-on','js-fine','calm','scrolled','menu-open')};
 }

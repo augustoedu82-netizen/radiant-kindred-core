@@ -7,12 +7,16 @@ import { initHome } from "@/lib/home-behavior";
 const SITE_URL = "https://destravausa.com/";
 const TITLE = "Abrir LLC nos EUA em português | DestravaUSA";
 const DESCRIPTION =
-  "Abra sua LLC nos EUA em 4 a 8 dias úteis, morando aqui ou no Brasil. US$ 290 + taxa do estado, com EIN, agente registrado e apoio pra conta no banco, em português pelo WhatsApp.";
+  "Abra sua LLC nos EUA em 4 a 8 dias úteis, morando aqui ou no Brasil. Pacotes a partir de US$ 390 com a taxa do estado, EIN, agente registrado e Área do cliente, em português pelo WhatsApp.";
 
 const FAQS = [
   {
     "q": "Quanto fica no total?",
-    "a": "US$ 290 do nosso serviço mais a taxa que o estado cobra pra registrar a empresa, paga direto ao estado. Valores aproximados: Wyoming US$ 103, Novo México US$ 50, Flórida US$ 125 e Delaware US$ 110. Pra outro estado, a gente te passa o valor antes de você pagar."
+    "a": "Em Wyoming, US$ 390 no Essencial, US$ 590 no Pronto pra Vender e US$ 890 no VIP, já com a taxa de registro do estado. Em outro estado o valor muda só pela diferença da taxa, e a gente te passa o total antes de você pagar."
+  },
+  {
+    "q": "Qual a diferença entre os pacotes?",
+    "a": "O Essencial abre a empresa e entrega EIN, Operating Agreement e agente registrado. O Pronto pra Vender soma endereço comercial, lease agreement e apoio na abertura da conta. O VIP soma o primeiro ano de manutenção e prioridade no atendimento."
   },
   {
     "q": "Quanto custa manter por ano?",
@@ -27,8 +31,12 @@ const FAQS = [
     "a": "A LLC repassa o resultado pro dono. Em muitos casos de não residente sem atividade nos EUA não há imposto federal de renda, mas o Form 5472 é obrigatório todo ano. Cada caso é diferente: vale falar com um contador sobre o seu."
   },
   {
-    "q": "Consigo abrir conta no banco de verdade?",
-    "a": "Sim. Preparamos a documentação e a aplicação no Mercury, Relay ou Wise, que aceitam empresas de não residentes. A aprovação final é do banco."
+    "q": "Consigo abrir conta no banco?",
+    "a": "Preparamos a documentação e a aplicação no Mercury, Relay ou Wise, que aceitam empresas de não residentes. A aprovação final é sempre do banco."
+  },
+  {
+    "q": "Como eu pago?",
+    "a": "Por Pix ou Zelle."
   }
 ];
 
@@ -44,7 +52,7 @@ export const Route = createFileRoute("/")({
       { property: "og:locale", content: "pt_BR" },
       { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#081D38" },
+      { name: "theme-color", content: "#05142A" },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
@@ -52,7 +60,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: homeCss },
       { rel: "preload", as: "image", href: "/home/escritorio.jpg" },
