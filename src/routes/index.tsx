@@ -53,6 +53,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#05142A" },
+      { name: "google-site-verification", content: "ysq-2uWp5ZjAgxxuKlFuBslavaAjofgAkGykNY-ZE_M" },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
